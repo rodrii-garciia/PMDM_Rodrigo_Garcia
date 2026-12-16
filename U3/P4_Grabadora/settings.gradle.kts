@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "P4_Camara"
+rootProject.name = "E4_Grabadora"
 include(":app")

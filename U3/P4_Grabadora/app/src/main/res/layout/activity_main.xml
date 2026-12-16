@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F4F6F8">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="NOTAS DE VOZ" android:textColor="#14213D" android:textSize="24sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Graba, guarda y escucha tus notas." android:textColor="#596579" android:textSize="14sp"/>
+<TextView android:id="@+id/txtCronometro" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="36dp" android:gravity="center" android:text="00:00" android:textColor="#14213D" android:textSize="48sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="Nivel de entrada del micrófono" android:textColor="#14213D" android:textStyle="bold"/>
+<ProgressBar android:id="@+id/barraNivel" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="10dp" android:max="100" android:progress="0" android:progressTint="#167D5A"/>
+<Button android:id="@+id/btnGrabar" android:layout_width="match_parent" android:layout_height="64dp" android:layout_marginTop="36dp" android:text="Grabar" android:textSize="18sp"/>
+<Button android:id="@+id/btnEscuchar" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="12dp" android:enabled="false" android:text="Escuchar la última nota"/>
+<TextView android:id="@+id/txtEstado" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:background="#FFFFFF" android:padding="16dp" android:text="Pulsa Grabar para comenzar una nota de voz." android:textColor="#263449" android:textSize="14sp"/>
+</LinearLayout></ScrollView>
