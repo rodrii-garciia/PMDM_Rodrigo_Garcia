@@ -26,6 +26,10 @@ android {
     buildFeatures {
         viewBinding = true
     }
+
+    androidResources {
+        noCompress += "vtt"
+    }
 }
 
 dependencies {
