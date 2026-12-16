@@ -1,26 +1,25 @@
-# Demo P1 · Sonidos: SoundPool y MediaPlayer
+# E1 — Botonera de sonidos
 
-Sesión 1 (01/12).
+## Descripción
+Aplicación Android desarrollada en Java que permite reproducir efectos de sonido simultáneos y música de fondo mediante SoundPool y MediaPlayer.
 
-Tres efectos cortos con **SoundPool** y una pista de música con **MediaPlayer** (play, pausa y stop).
+## Nivel 1 — Tres efectos
+- Tres botones: Beep, Boing y Tambor.
+- Reproducción mediante un único objeto SoundPool.
+- Los efectos pueden reproducirse simultáneamente.
 
-## Cómo probarlo
+**¿Qué hace setMaxStreams()?**
 
-1. Abrir la carpeta en Android Studio (File › Open) y ejecutar **app**.
-2. Pulsar los tres efectos varias veces seguidas: se solapan (máx. 4 a la vez).
-3. Play › Pausa › Play continúa; Stop › Play empieza desde el principio.
+El método `setMaxStreams()` establece el número máximo de flujos de audio que SoundPool puede reproducir simultáneamente. En este proyecto se configura con un valor de 4, permitiendo reproducir hasta cuatro efectos al mismo tiempo.
 
-## Qué remarcar
+## Nivel 2 — Música de fondo
+- Reproducción de música mediante MediaPlayer.
+- Reproducción en bucle mediante `setLooping(true)`.
+- Controles Play, Pausa y Stop.
+- Control de volumen mediante SeekBar (0-100).
 
-- SoundPool carga en memoria y suena al instante: ideal para efectos de menos de unos segundos.
-- MediaPlayer va leyendo el archivo: ideal para música y pistas largas.
-- La carga de SoundPool es asíncrona: `setOnLoadCompleteListener` avisa cuando cada efecto está listo.
-- `release()` en `onDestroy()`: el audio usa recursos nativos que el recolector de basura no libera.
-- Logcat con el filtro `tag:P1` muestra cada paso.
-
-## Fuentes oficiales
-
-- [Android Developers · MediaPlayer overview](https://developer.android.com/media/platform/mediaplayer)
-- [Android Developers · SoundPool (referencia)](https://developer.android.com/reference/android/media/SoundPool)
-- [Android Developers · AudioAttributes (referencia)](https://developer.android.com/reference/android/media/AudioAttributes)
-- [Android Developers · Formatos multimedia admitidos](https://developer.android.com/media/platform/supported-formats)
+## Reto — Funcionalidades adicionales
+- Control de velocidad de los efectos entre 0,5x y 2,0x.
+- Interruptor de silencio para música y efectos.
+- Creación de SoundPool en `onStart()`.
+- Liberación de recursos en `onStop()`.

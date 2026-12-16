@@ -1,3 +1,4 @@
+
 package es.prometeo.pmdm.ud3.p1;
 
 import android.media.AudioAttributes;
@@ -10,108 +11,268 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import es.prometeo.pmdm.ud3.p1.databinding.ActivityMainBinding;
 
-/**
- * Demo P1 · Dos formas de hacer sonar audio en Android.
- *  - SoundPool: efectos cortos que se cargan una vez en memoria y suenan al instante.
- *  - MediaPlayer: pistas largas (música) que se leen poco a poco desde el archivo.
- */
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "P1";
 
     private ActivityMainBinding binding;
 
-    // ---- SoundPool (efectos) ----
+    // SoundPool
     private SoundPool soundPool;
     private int idBeep, idBoing, idTambor;
     private int efectosListos = 0;
+    private float velocidad = 1.0f;
 
-    // ---- MediaPlayer (música) ----
+    // MediaPlayer
     private MediaPlayer musica;
+    private int volumen = 100;
+    private boolean silencio = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // 1) SoundPool: se describe QUÉ tipo de sonido es (juego, efecto) con AudioAttributes
-        AudioAttributes atributos = new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_GAME)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build();
-        soundPool = new SoundPool.Builder()
-                .setMaxStreams(4)                 // hasta 4 efectos sonando a la vez
-                .setAudioAttributes(atributos)
-                .build();
+        configurarControles();
+    }
 
-        // La carga es asíncrona: hay que esperar a que termine antes de reproducir
-        soundPool.setOnLoadCompleteListener((pool, sampleId, status) -> {
-            Log.d(TAG, "Efecto " + sampleId + " cargado (status=" + status + ")");
-            if (status == 0) efectosListos++;
-            binding.txtEfectos.setText(getString(R.string.efectos_listos, efectosListos));
-        });
-        idBeep = soundPool.load(this, R.raw.efecto_beep, 1);
-        idBoing = soundPool.load(this, R.raw.efecto_boing, 1);
-        idTambor = soundPool.load(this, R.raw.efecto_tambor, 1);
+    private void configurarControles() {
 
-        // play(id, volIzq, volDer, prioridad, repeticiones, velocidad)
-        binding.btnBeep.setOnClickListener(v -> soundPool.play(idBeep, 1f, 1f, 1, 0, 1f));
-        binding.btnBoing.setOnClickListener(v -> soundPool.play(idBoing, 1f, 1f, 1, 0, 1f));
-        binding.btnTambor.setOnClickListener(v -> soundPool.play(idTambor, 1f, 1f, 1, 0, 1f));
+        // Reproducción de efectos
+        binding.btnBeep.setOnClickListener(v ->
+                reproducirEfecto(idBeep));
 
-        // 2) MediaPlayer: create() ya devuelve el reproductor PREPARADO
-        binding.btnPlay.setOnClickListener(v -> {
-            if (musica == null) {
-                musica = MediaPlayer.create(this, R.raw.pista1);
-                musica.setOnCompletionListener(mp -> {
-                    Log.d(TAG, "Pista terminada");
-                    mostrarMusica("terminada");
-                    liberarMusica();
-                });
-            }
-            musica.start();
-            mostrarMusica("sonando");
-        });
+        binding.btnBoing.setOnClickListener(v ->
+                reproducirEfecto(idBoing));
+
+        binding.btnTambor.setOnClickListener(v ->
+                reproducirEfecto(idTambor));
+
+        // Reproducción de música
+        binding.btnPlay.setOnClickListener(v -> reproducirMusica());
+
         binding.btnPause.setOnClickListener(v -> {
             if (musica != null && musica.isPlaying()) {
                 musica.pause();
                 mostrarMusica("en pausa");
             }
         });
+
         binding.btnStop.setOnClickListener(v -> {
-            // Tras stop() habría que volver a preparar: es más sencillo liberar y crear de nuevo
             liberarMusica();
             mostrarMusica("parada");
         });
+
+        // Control de volumen (0-100)
+        binding.seekVolumen.setMax(100);
+        binding.seekVolumen.setProgress(100);
+
+        binding.seekVolumen.setOnSeekBarChangeListener(
+                new android.widget.SeekBar.OnSeekBarChangeListener() {
+
+                    @Override
+                    public void onProgressChanged(
+                            android.widget.SeekBar seekBar,
+                            int progress,
+                            boolean fromUser) {
+
+                        volumen = progress;
+
+                        binding.txtVolumen.setText(
+                                "Volumen: " + progress + "%"
+                        );
+
+                        actualizarVolumen();
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(
+                            android.widget.SeekBar seekBar) {
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(
+                            android.widget.SeekBar seekBar) {
+                    }
+                });
+
+        // Control de velocidad (0,5x - 2,0x)
+        binding.seekVelocidad.setMax(150);
+        binding.seekVelocidad.setProgress(50);
+
+        binding.seekVelocidad.setOnSeekBarChangeListener(
+                new android.widget.SeekBar.OnSeekBarChangeListener() {
+
+                    @Override
+                    public void onProgressChanged(
+                            android.widget.SeekBar seekBar,
+                            int progress,
+                            boolean fromUser) {
+
+                        velocidad = 0.5f + progress / 100f;
+
+                        binding.txtVelocidad.setText(
+                                String.format(
+                                        java.util.Locale.getDefault(),
+                                        "Velocidad: %.1fx",
+                                        velocidad
+                                )
+                        );
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(
+                            android.widget.SeekBar seekBar) {
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(
+                            android.widget.SeekBar seekBar) {
+                    }
+                });
+
+        // Interruptor de silencio
+        binding.switchSilencio.setOnCheckedChangeListener(
+                (buttonView, isChecked) -> {
+                    silencio = isChecked;
+                    actualizarVolumen();
+                });
+    }
+
+    // Crear los recursos al iniciar la actividad
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        crearSoundPool();
+        Log.d(TAG, "onStart: recursos preparados");
+    }
+
+    private void crearSoundPool() {
+
+        AudioAttributes atributos = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)
+                .setContentType(
+                        AudioAttributes.CONTENT_TYPE_SONIFICATION
+                )
+                .build();
+
+        soundPool = new SoundPool.Builder()
+                .setMaxStreams(4)
+                .setAudioAttributes(atributos)
+                .build();
+
+        efectosListos = 0;
+
+        soundPool.setOnLoadCompleteListener(
+                (pool, sampleId, status) -> {
+
+                    if (status == 0) {
+                        efectosListos++;
+                    }
+
+                    binding.txtEfectos.setText(
+                            getString(
+                                    R.string.efectos_listos,
+                                    efectosListos
+                            )
+                    );
+
+                    Log.d(TAG, "Efecto cargado: " + sampleId);
+                });
+
+        idBeep = soundPool.load(this, R.raw.efecto_beep, 1);
+        idBoing = soundPool.load(this, R.raw.efecto_boing, 1);
+        idTambor = soundPool.load(this, R.raw.efecto_tambor, 1);
+    }
+
+    // Reproducir efectos con la velocidad seleccionada
+    private void reproducirEfecto(int id) {
+
+        if (soundPool == null || silencio || efectosListos < 3) {
+            return;
+        }
+
+        soundPool.play(
+                id,
+                1f,
+                1f,
+                1,
+                0,
+                velocidad
+        );
+    }
+
+    // Crear y reproducir música
+    private void reproducirMusica() {
+
+        if (musica == null) {
+
+            musica = MediaPlayer.create(this, R.raw.pista2);
+
+            if (musica == null) {
+                mostrarMusica("error al cargar");
+                return;
+            }
+
+            musica.setLooping(true);
+        }
+
+        if (silencio) {
+            actualizarVolumen();
+        }
+
+        if (!musica.isPlaying()) {
+            musica.start();
+        }
+
+        mostrarMusica("sonando");
+    }
+
+    // Actualizar volumen de la música
+    private void actualizarVolumen() {
+
+        if (musica != null) {
+
+            float nivel = silencio ? 0f : volumen / 100f;
+
+            musica.setVolume(nivel, nivel);
+        }
     }
 
     private void mostrarMusica(String estado) {
-        binding.txtMusica.setText(getString(R.string.musica_estado, estado));
-        Log.d(TAG, "Música › " + estado);
+
+        binding.txtMusica.setText(
+                getString(R.string.musica_estado, estado)
+        );
+
+        Log.d(TAG, "Música: " + estado);
     }
 
+    // Liberar MediaPlayer
     private void liberarMusica() {
+
         if (musica != null) {
-            musica.release();     // libera el decodificador y la memoria nativa
+            musica.release();
             musica = null;
         }
     }
 
+    // Liberar todos los recursos al detener la actividad
     @Override
     protected void onStop() {
-        super.onStop();
-        // Si la app deja de verse, la música no debe seguir sonando
-        if (musica != null && musica.isPlaying()) {
-            musica.pause();
-            mostrarMusica("en pausa");
-        }
-    }
 
-    @Override
-    protected void onDestroy() {
+        if (soundPool != null) {
+            soundPool.release();
+            soundPool = null;
+        }
+
         liberarMusica();
-        soundPool.release();
-        super.onDestroy();
+
+        Log.d(TAG, "onStop: recursos liberados");
+
+        super.onStop();
     }
 }

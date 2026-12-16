@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">P6 Galería en red</string>
+    <string name="cuenta_inicial">Cargando…</string>
+    <string name="recargar">Recargar</string>
+    <string name="vaciar_memoria">Sin memoria</string>
+    <string name="vaciar_todo">Sin caché</string>
+</resources>
