@@ -1,18 +1,38 @@
-# Demo P2 · El reproductor como máquina de estados
+# E2 — Lista de reproducción
 
-Sesión 2 (04/12).
+## Descripción
+Aplicación Android desarrollada en Java que permite reproducir una lista de canciones utilizando MediaPlayer.
 
-MediaPlayer con `prepareAsync()`, escuchadores de preparado, fin y error, barra de progreso sincronizada y un disco que gira solo mientras suena (ObjectAnimator).
+## Nivel 1 — Barra de progreso y tiempo
+- Barra de progreso sincronizada con la reproducción.
+- Posibilidad de cambiar la posición mediante SeekBar.
+- Tiempo transcurrido y duración total en formato mm:ss.
 
-## Qué remarcar
+## Nivel 2 — Lista de reproducción
+- Lista circular de tres canciones.
+- Botones Anterior y Siguiente.
+- Indicador de posición y título de la canción.
+- Reproducción automática de la siguiente pista al terminar.
 
-- Cada cambio de estado aparece en pantalla y en Logcat (`tag:P2`): INACTIVO › PREPARANDO › PREPARADO › REPRODUCIENDO…
-- Llamar a un método en un estado no válido lanza `IllegalStateException`: por eso se comprueba el estado antes.
-- «Cargar pista rota» abre un archivo dañado a propósito: salta `onError` y la app no se cierra.
-- La animación se pausa y reanuda con el audio: `pause()` / `resume()` del Animator.
+## Reto — Gestión de errores y animaciones
+- Detección de errores mediante setOnErrorListener().
+- Aviso y salto automático de pistas dañadas.
+- Disco animado mientras se reproduce música.
+- Conservación de la pista y posición al girar la pantalla.
 
-## Fuentes oficiales
+## Pregunta teórica
 
-- [Android Developers · MediaPlayer (referencia y diagrama de estados)](https://developer.android.com/reference/android/media/MediaPlayer)
-- [Android Developers · MediaPlayer overview](https://developer.android.com/media/platform/mediaplayer)
-- [Android Developers · Animación de propiedades](https://developer.android.com/develop/ui/views/animations/prop-animation)
+**¿Qué pasa si onError() devuelve false?**
+
+Indica que el error no ha sido gestionado por nuestra aplicación. Android puede aplicar su tratamiento predeterminado del error. Si devuelve true, indicamos que hemos gestionado el error nosotros mismos.
+
+## Capturas
+- [Añadir captura del reproductor]
+- [Añadir captura de Logcat]
+
+## Pruebas
+- Reproducción de las tres canciones.
+- Navegación circular.
+- Reproducción automática.
+- Prueba de pista dañada.
+- Rotación de pantalla.
