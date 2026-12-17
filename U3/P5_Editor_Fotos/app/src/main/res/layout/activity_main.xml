@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/img"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:background="#F3E6DA"
+            android:contentDescription="@string/desc_imagen"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/txtInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="Imagen cargada"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnElegir"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Elegir foto" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Filtros"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btnOriginal" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Original" />
+
+                <Button android:id="@+id/btnSepia" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sepia" />
+                <Button android:id="@+id/btnInvertir" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Invertir" />
+                <Button android:id="@+id/btnRotar" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rotar 90°" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <Switch
+            android:id="@+id/switchGris"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Escala de grises" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Brillo" android:textStyle="bold" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekBrillo" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Contraste" android:textStyle="bold" />
+        <SeekBar android:id="@+id/seekContraste" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+
+        <TextView android:id="@+id/txtCalidad" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Calidad de exportación: 80%" android:textStyle="bold" android:layout_marginTop="8dp" />
+        <SeekBar android:id="@+id/seekCalidad" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="95" android:progress="75" />
+
+        <Button android:id="@+id/btnComparar" android:layout_width="match_parent" android:layout_height="52dp" android:text="Comparar JPEG, PNG y WebP" />
+        <Button android:id="@+id/btnGuardar" android:layout_width="match_parent" android:layout_height="52dp" android:text="Guardar WebP en galería" />
+    </LinearLayout>
+</ScrollView>
